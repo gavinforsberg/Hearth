@@ -2,11 +2,20 @@
 
 Hearth is a standalone Illinois home-buying budget for macOS and Windows 11. It compares home purchases, estimates cash needed upfront, and shows what remains each month after housing and other expenses. Tauri embeds the interface in its own window. SQLite stores plans on this computer.
 
-## Open the app
+[![Latest release](https://img.shields.io/github/v/release/gavinforsberg/Hearth)](https://github.com/gavinforsberg/Hearth/releases/latest)
+[![License](https://img.shields.io/badge/license-MIT-037c61)](LICENSE)
+[![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-3167ed)](#install)
 
-- **Mac** — If you received a ZIP, extract it first. Copy `Hearth.app` to Applications and open it. The universal app targets macOS 12.3 or later on Apple silicon and Intel.
-- **Windows 11 x64** — Run `Hearth-Windows-x64-Setup.exe` and launch **Hearth** from Start. The installer works offline and assumes the Microsoft Edge WebView2 Runtime is installed. It installs for your Windows account.
-- These local builds have no distribution certificate. The Mac app is ad-hoc signed and has not been notarized. Windows may show an unknown-publisher warning. No account, server, Excel installation, or browser tab is needed.
+## Install
+
+| Hearth 2.0.0 | Download | Installation |
+| --- | --- | --- |
+| Windows 11 x64 | [Windows installer (.exe)](https://github.com/gavinforsberg/Hearth/releases/download/v2.0.0/Hearth-Windows-x64-Setup.exe) | Run Setup and open **Hearth** from Start. The offline installer requires the Microsoft Edge WebView2 Runtime and installs for your Windows account. |
+| macOS 12.3+ · Apple silicon and Intel | [Universal Mac app (.zip)](https://github.com/gavinforsberg/Hearth/releases/download/v2.0.0/Hearth-macOS.zip) | Extract the ZIP and drag **Hearth.app** to **Applications**. |
+
+[Release notes](https://github.com/gavinforsberg/Hearth/releases/tag/v2.0.0)
+
+These builds have no distribution certificate. The Mac app is ad-hoc signed and has not been notarized. Windows may show an unknown-publisher warning. No account, server, Excel installation, or browser tab is needed.
 
 **Moving from the original browser version** — Open the original `Hearth.html` at the same location in the same browser. Select **File → Export backup**. Open the desktop app and select **File → Import plans**, choose the JSON file, and confirm. Check your plans before removing the browser copy. The desktop app does not read your browser profile or the original workbook.
 
@@ -98,3 +107,7 @@ makensis "-DHEARTH_EXE=$CARGO_TARGET_DIR/x86_64-pc-windows-msvc/release/hearth.e
 - `npm run build:browser` rebuilds the optional `Hearth.html` from the shared sources. It retains the earlier browser storage format so existing users can export their budgets.
 
 Keep personal backups out of Git. The [Lucide icon license](LUCIDE-LICENSE.txt) is included in the releases.
+
+## License
+
+Hearth is available under the [MIT License](LICENSE).
