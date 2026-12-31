@@ -176,6 +176,7 @@
     $("#files").innerHTML = button("backup","Export backup","Download","item")+
       button("import","Import plans","Upload","item")+
       (nativeMode?button("auto","Import recovery copy","ListRestart","item")+button("folder","Show data folder","FolderOpen","item"):"")+
+      (nativeMode && navigator.platform.startsWith("Win") ? button("updates","Check for Updates","Download","item") : "")+
       button("print","Print summary","Printer","item")+
       "<hr>"+button("example","Try example","FlaskConical","item")+button("help","How it works","CircleHelp","item");
     $("#toolbar").innerHTML = `<div class="pop chooser">
@@ -852,6 +853,7 @@
       case "auto":chooseImport(true);break;
       case "folder":nativeCommand("show_data_folder");break;
       case "resource":nativeCommand("open_resource",{resource:el.dataset.resource});break;
+      case "updates":void nativeCommand("check_updates");break;
       case "retry":desktopStore.retry();break;
       case "csv":scheduleCSV();break;
       case "cash":cashDialog();break;

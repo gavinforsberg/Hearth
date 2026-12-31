@@ -45,7 +45,8 @@ Section "Hearth"
   SetRegView 64
   SetOutPath "$INSTDIR"
   File /oname=Hearth.exe "${HEARTH_EXE}"
-  File "../LUCIDE-LICENSE.txt"
+  File "..\LUCIDE-LICENSE.txt"
+  File "..\updates\Hearth.Update.exe"
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   CreateShortcut "$SMPROGRAMS\Hearth.lnk" "$INSTDIR\Hearth.exe"
   WriteRegStr HKCU "${REG_KEY}" "DisplayName" "Hearth"
@@ -67,6 +68,7 @@ Section "Uninstall"
   IfErrors 0 +3
     MessageBox MB_ICONEXCLAMATION "Close Hearth, then run the uninstaller again."
     Abort
+  Delete "$INSTDIR\Hearth.Update.exe"
   Delete "$SMPROGRAMS\Hearth.lnk"
   Delete "$INSTDIR\LUCIDE-LICENSE.txt"
   Delete "$INSTDIR\Uninstall.exe"

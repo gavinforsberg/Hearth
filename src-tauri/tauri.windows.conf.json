@@ -1,0 +1,7 @@
+{
+  "bundle": {
+    "resources": {
+      "../updates/Hearth.Update.exe": "Hearth.Update.exe"
+    }
+  }
+}

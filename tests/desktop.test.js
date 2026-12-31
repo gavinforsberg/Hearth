@@ -103,13 +103,14 @@ async function testRelease() {
       }}
     }
   };
-  const ctx=vm.createContext({window,document,setTimeout(){},clearTimeout(){}});
+  const ctx=vm.createContext({window,document,navigator:{platform:"Win32"},setTimeout(){},clearTimeout(){}});
   for (const script of scripts) vm.runInContext(file(script),ctx,{timeout:3500});
   await wait();
   assert.deepEqual(commands.map(c=>c.command),["load_budget","renderer_ready"]);
   assert.ok(nodes.get("#toolbar").innerHTML.includes("Illinois fixture"));
   assert.ok(nodes.get("#files").innerHTML.includes("Import recovery copy"));
   assert.ok(nodes.get("#files").innerHTML.includes("Show data folder"));
+  assert.ok(nodes.get("#files").innerHTML.includes("Check for Updates"));
   const click=action=>events.click({target:{closest:()=>({dataset:{action}})}});
   click("example");
   await wait();

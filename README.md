@@ -8,12 +8,14 @@ Hearth is a standalone Illinois home-buying budget for macOS and Windows 11. It 
 
 ## Install
 
-| Hearth 2.0.0 | Download | Installation |
+| Hearth 2.1.0 | Download | Installation |
 | --- | --- | --- |
-| Windows 11 x64 | [Windows installer (.exe)](https://github.com/gavinforsberg/Hearth/releases/download/v2.0.0/Hearth-Windows-x64-Setup.exe) | Run Setup and open **Hearth** from Start. The offline installer requires the Microsoft Edge WebView2 Runtime and installs for your Windows account. |
-| macOS 12.3+ · Apple silicon and Intel | [Universal Mac app (.zip)](https://github.com/gavinforsberg/Hearth/releases/download/v2.0.0/Hearth-macOS.zip) | Extract the ZIP and drag **Hearth.app** to **Applications**. |
+| Windows 11 x64 | [Windows installer (.exe)](https://github.com/gavinforsberg/Hearth/releases/download/v2.1.0/Hearth-Windows-x64-Setup.exe) | Run Setup and open **Hearth** from Start. The offline installer requires the Microsoft Edge WebView2 Runtime and installs for your Windows account. |
+| macOS (2.0.0) 12.3+ · Apple silicon and Intel | [Universal Mac app (.zip)](https://github.com/gavinforsberg/Hearth/releases/download/v2.0.0/Hearth-macOS.zip) | Extract the ZIP and drag **Hearth.app** to **Applications**. |
 
-[Release notes](https://github.com/gavinforsberg/Hearth/releases/tag/v2.0.0)
+**Windows updates** · Choose **File → Check for Updates** in Hearth 2.1.0 or later. The app checks GitHub only on request. Confirm the download, then save your work and exit Hearth when prompted. The updater verifies the signed release manifest and the download’s SHA-256 hash before starting Windows Setup. Older versions need a manual download first.
+
+[Release notes](https://github.com/gavinforsberg/Hearth/releases/tag/v2.1.0)
 
 These builds have no distribution certificate. The Mac app is ad-hoc signed and has not been notarized. Windows may show an unknown-publisher warning. No account, server, Excel installation, or browser tab is needed.
 
@@ -62,6 +64,8 @@ Choose **File → Show data folder** to open the folder with `hearth.sqlite3` an
 - Data stays on each computer. Hearth has no cloud sync, telemetry, update service, or app server. Selecting a public reference opens it in the system browser without passing budget inputs. SQLite, backups, CSVs, and printouts are unencrypted. Keep private copies in a protected location. The packaged Windows uninstaller leaves your budget folder intact.
 
 ## Development
+
+See [Windows update signing](updates/README.md) before publishing a release.
 
 Install Node.js 18 or newer, npm, stable Rust, and the [Tauri platform prerequisites](https://v2.tauri.app/start/prerequisites/). Use Xcode command line tools on Mac. On Windows, use the MSVC Rust target, Visual Studio C++ build tools, and WebView2. The packages include the SQLite engine and all UI assets. End users need no developer tools.
 

@@ -173,6 +173,17 @@ fn request_flush(app: &AppHandle) -> bool {
     app.state::<Ready>().0.load(Ordering::Acquire) && app.emit("hearth-before-quit", ()).is_ok()
 }
 
+#[tauri::command]
+fn check_updates() -> Result<(), String> {
+    let unavailable = || "Windows updater unavailable. Reinstall Hearth from the official release.".to_owned();
+    let exe = std::env::current_exe().map_err(|_| unavailable())?;
+    std::process::Command::new(exe.with_file_name("Hearth.Update.exe"))
+        .arg(std::process::id().to_string())
+        .spawn()
+        .map(|_| ())
+        .map_err(|_| unavailable())
+}
+
 fn main() {
     let app = tauri::Builder::default()
         .manage(Ready(AtomicBool::new(false)))
@@ -196,6 +207,7 @@ fn main() {
             open_resource,
             print_summary,
             renderer_ready,
+            check_updates,
             finish_quit
         ])
         .build(tauri::generate_context!())
